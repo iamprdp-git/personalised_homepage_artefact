@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personalised Homepage Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Personalised<span>Homepage</span></div>
+    <div id="status" class="status">connecting...</div>
+  </header>
+
+  <section class="controls" aria-label="Demo controls">
+    <label>Customer
+      <select id="customer"></select>
+    </label>
+    <label>Personalised mode
+      <select id="mode">
+        <option value="ml">Machine learning (XGBoost)</option>
+        <option value="hybrid">Hybrid (ML for returning, popularity for new)</option>
+        <option value="wis">Weighted Interaction Scoring (rules)</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" id="compare" checked> Compare with static homepage</label>
+    <button id="reset" type="button">Reset live session</button>
+  </section>
+
+  <main class="layout">
+    <div class="panels" id="panels">
+      <section class="panel" id="panel-static">
+        <h2>Static homepage</h2>
+        <p class="sub">The same products for every visitor, ranked by global popularity.</p>
+        <div class="grid" id="grid-static"></div>
+      </section>
+      <section class="panel" id="panel-personal">
+        <h2 id="personal-title">Personalised homepage</h2>
+        <p class="sub" id="personal-sub">Loading...</p>
+        <div class="grid" id="grid-personal"></div>
+      </section>
+    </div>
+
+    <aside class="session">
+      <h3>Live session</h3>
+      <p class="sub">Click <strong>View</strong> or <strong>Add to cart</strong> on any product. The personalised homepage re-ranks straight away.</p>
+      <ol id="log" class="log"></ol>
+      <p id="log-empty" class="sub">No activity yet.</p>
+    </aside>
+  </main>
+
+  <footer class="note">
+    Research prototype built on the public REES46 e-commerce data (October 2019). The data has no product names or images,
+    so products are shown by category, brand and price. Results are evaluated offline on historical data and do not
+    show what would happen on a live shop.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "events_path": "/home/gprdp/Documents/Data Science/project/data/processed/october_2019_user_sample_10pct.parquet",
+  "model_path": "models/xgb_homepage.json",
+  "cutoff": "2019-10-29",
+  "lookback_days": 7,
+  "horizon_days": 7,
+  "train_cutoff": "2019-10-08",
+  "val_cutoff": "2019-10-15",
+  "test_cutoff": "2019-10-22",
+  "n_pop": 200,
+  "m_cat": 10,
+  "n_fav_cats": 3,
+  "hist_cap": 30,
+  "neg_per_user": 60,
+  "seed": 42
+}
